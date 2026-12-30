@@ -4,7 +4,7 @@ An animated map of every scheduled NJ Transit train, light rail car and bus over
 
 These are timetable positions, not live or recorded ones.
 
-Once GitHub Pages is on, the map is at https://cbdonohue.github.io/njtransit-day-in-motion/. Pages serves the `docs` folder on `main`.
+See it live at https://cbdonohue.github.io/njtransit-day-in-motion/. GitHub Pages serves the `docs` folder on `main`.
 
 ## Run it
 
