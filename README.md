@@ -4,11 +4,13 @@ An animated map of every scheduled NJ Transit train, light rail car and bus over
 
 These are timetable positions, not live or recorded ones.
 
+Once GitHub Pages is on, the map is at https://cbdonohue.github.io/njtransit-day-in-motion/. Pages serves the `docs` folder on `main`.
+
 ## Run it
 
 The page loads its data with `fetch`, so open it through a local server:
 
-    python3 -m http.server -d site
+    python3 -m http.server -d docs
 
 Then go to http://localhost:8000.
 
@@ -17,15 +19,15 @@ Then go to http://localhost:8000.
 1. Download the [rail](https://www.njtransit.com/rail_data.zip) and [bus](https://www.njtransit.com/bus_data.zip) schedule files. They only cover dates from about when you download them, and run several months ahead.
 2. Process the date you want (Python 3, no packages needed):
 
-       python3 scripts/day.py rail_data.zip bus_data.zip 20261229 site/data/2026-12-29
+       python3 scripts/day.py rail_data.zip bus_data.zip 20261229 docs/data/2026-12-29
 
-3. In `site/index.html`, change `DATE` and `DAY` at the top of the script, and the download date in the notes.
+3. In `docs/index.html`, change `DATE` and `DAY` at the top of the script, and the download date in the notes.
 
 ## Files
 
-- `site/index.html`: the whole page, with no build step
-- `site/data/<date>/`: one day's routes, line shapes, timing profiles, trips, destinations and stations
-- `site/data/basemap.json`: state and county outlines
+- `docs/index.html`: the whole page, with no build step
+- `docs/data/<date>/`: one day's routes, line shapes, timing profiles, trips, destinations and stations
+- `docs/data/basemap.json`: state and county outlines
 - `scripts/day.py`: turns the schedule files into a day's data
 - `scripts/basemap.js`: rebuilds the outlines (`cd scripts && npm install && npm run basemap`)
 

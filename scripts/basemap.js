@@ -8,4 +8,4 @@ for(const g of st.objects.states.geometries){if(!['34','36','42','10','24','09']
  const f=t.feature(st,g).geometry;for(const poly of f.type=='Polygon'?[f.coordinates]:f.coordinates)if(hit(poly[0]))out.push([g.id=='34'?'nj':'land',enc(poly[0])])}
 const nj={type:'GeometryCollection',geometries:co.objects.counties.geometries.filter(g=>g.id.startsWith('34'))};
 for(const l of t.mesh(co,nj,(a,b)=>a!==b).coordinates)out.push(['county',enc(l)]);
-fs.writeFileSync('../site/data/basemap.json','[\n'+out.map(r=>JSON.stringify(r)).join(',\n')+'\n]\n');console.log(out.length,fs.statSync('../site/data/basemap.json').size)
+fs.writeFileSync('../docs/data/basemap.json','[\n'+out.map(r=>JSON.stringify(r)).join(',\n')+'\n]\n');console.log(out.length,fs.statSync('../docs/data/basemap.json').size)
