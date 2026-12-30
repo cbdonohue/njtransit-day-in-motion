@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": { "basemap": "node basemap.js" },
+  "dependencies": { "topojson-client": "^3.1.0", "us-atlas": "^3.0.1" }
+}
